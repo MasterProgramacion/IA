@@ -2,9 +2,2086 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Hola Mundo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cómo Funciona Bitcoin — Presentación Interactiva del Whitepaper</title>
+  <meta name="description" content="Presentación interactiva para aprender cómo funciona Bitcoin paso a paso basada en el whitepaper original de Satoshi Nakamoto.">
+  <style>
+    :root {
+      --bg-primary: #090d16;
+      --bg-secondary: #111827;
+      --bg-card: rgba(17, 24, 39, 0.78);
+      --bg-card-solid: #151e2e;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(247, 147, 26, 0.45);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --btc: #f7931a;
+      --btc-glow: rgba(247, 147, 26, 0.22);
+      --btc-soft: rgba(247, 147, 26, 0.12);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.12);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --red: #f43f5e;
+      --red-soft: rgba(244, 63, 94, 0.14);
+      --purple: #a78bfa;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient background */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(247, 147, 26, 0.09), transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(56, 189, 248, 0.07), transparent 42%),
+        linear-gradient(to bottom, #090d16, #0b101b);
+    }
+
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse at center, black 45%, transparent 90%);
+    }
+
+    /* Top Header */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 30;
+      background: rgba(9, 13, 22, 0.72);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f7931a, #e07b09);
+      display: grid;
+      place-items: center;
+      color: #090d16;
+      font-weight: 900;
+      font-size: 1rem;
+      box-shadow: 0 0 18px var(--btc-glow);
+    }
+
+    .brand span.sub {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.85rem;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(247, 147, 26, 0.45);
+      color: #fff;
+    }
+
+    .btn-ghost.active {
+      background: var(--btc-soft);
+      border-color: var(--btc);
+      color: var(--btc);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f7931a, #e67e00);
+      border: none;
+      color: #090d16;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 4px 16px rgba(247, 147, 26, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(247, 147, 26, 0.38);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    /* Slide Viewport */
+    .deck {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      padding: 58px 0 64px;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 58px 0 64px 0;
+      padding: 24px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(28px) scale(0.99);
+      transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.36s;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0) scale(1);
+    }
+
+    .slide.prev {
+      transform: translateX(-28px) scale(0.99);
+    }
+
+    .slide-inner {
+      width: 100%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    /* Typography & Badges */
+    .section-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--btc-soft);
+      color: var(--btc);
+      border: 1px solid rgba(247, 147, 26, 0.3);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 2.7vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 68ch;
+      margin-bottom: 20px;
+    }
+
+    .accent {
+      color: var(--btc);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* Grids & Cards */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .two-col-even {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+    }
+
+    .card-highlight {
+      border-color: var(--border-strong);
+      background: linear-gradient(160deg, rgba(247, 147, 26, 0.08), rgba(17, 24, 39, 0.85));
+    }
+
+    .card-sm {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+    }
+
+    .point-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .point-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 0.96rem;
+      color: #dbe4f0;
+    }
+
+    .point-icon {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--btc-soft);
+      color: var(--btc);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.8rem;
+      margin-top: 2px;
+    }
+
+    .quote-box {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-left: 3px solid var(--btc);
+      background: rgba(247, 147, 26, 0.06);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      font-style: italic;
+    }
+
+    .quote-box cite {
+      display: block;
+      margin-top: 6px;
+      font-style: normal;
+      font-size: 0.78rem;
+      color: var(--btc);
+      font-weight: 600;
+    }
+
+    /* Slide 1 Hero */
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .meta-chip {
+      padding: 7px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .meta-chip strong {
+      color: var(--text-main);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .genesis-block {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      background: #0d1320;
+      border: 1px solid rgba(247, 147, 26, 0.4);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 0 40px rgba(247, 147, 26, 0.14);
+    }
+
+    .genesis-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.14);
+    }
+
+    .genesis-row:last-child {
+      border-bottom: none;
+    }
+
+    .genesis-k { color: var(--text-muted); }
+    .genesis-v { color: var(--btc); text-align: right; word-break: break-all; }
+
+    /* Interactive Controls */
+    .input-field, .textarea-field, select {
+      width: 100%;
+      background: #0b111e;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      color: var(--text-main);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-field:focus, .textarea-field:focus, select:focus {
+      border-color: var(--btc);
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .hash-output {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      padding: 11px 13px;
+      border-radius: 8px;
+      background: #070b13;
+      border: 1px solid var(--border);
+      word-break: break-all;
+      color: var(--cyan);
+      transition: all 0.2s ease;
+    }
+
+    .hash-output.valid {
+      border-color: var(--green);
+      background: rgba(16, 185, 129, 0.08);
+      color: var(--green);
+    }
+
+    .hash-output.invalid {
+      border-color: var(--red);
+      background: rgba(244, 63, 94, 0.08);
+      color: #fda4af;
+    }
+
+    /* Chain / PoW cards */
+    .mini-chain {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .block-card {
+      background: #0d1320;
+      border: 1px solid var(--green);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.78rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .block-card.broken {
+      border-color: var(--red);
+      background: rgba(244, 63, 94, 0.07);
+    }
+
+    .block-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .pill-status {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .pill-ok { background: var(--green-soft); color: var(--green); }
+    .pill-bad { background: var(--red-soft); color: var(--red); }
+
+    /* Stepper (Slide 6) */
+    .network-steps {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .net-step {
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.6);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .net-step:hover {
+      border-color: rgba(247, 147, 26, 0.45);
+    }
+
+    .net-step.active {
+      border-color: var(--btc);
+      background: rgba(247, 147, 26, 0.12);
+    }
+
+    .net-num {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .net-step.active .net-num {
+      background: var(--btc);
+      color: #090d16;
+    }
+
+    /* Merkle Tree */
+    .merkle-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .merkle-level {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .merkle-node {
+      flex: 1;
+      max-width: 180px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #0c1220;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      transition: all 0.22s;
+    }
+
+    .merkle-node.tx-btn {
+      cursor: pointer;
+    }
+
+    .merkle-node.tx-btn:hover {
+      border-color: var(--btc);
+    }
+
+    .merkle-node.target {
+      border-color: var(--btc);
+      background: var(--btc-soft);
+      color: #fff;
+      box-shadow: 0 0 18px rgba(247, 147, 26, 0.25);
+    }
+
+    .merkle-node.proof {
+      border-color: var(--cyan);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+    }
+
+    .merkle-node.computed {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .merkle-node.pruned {
+      opacity: 0.35;
+      border-style: dashed;
+    }
+
+    /* Slider */
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--btc);
+      cursor: pointer;
+    }
+
+    /* Quiz */
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .quiz-opt:hover { border-color: var(--btc); }
+    .quiz-opt.correct { border-color: var(--green); background: var(--green-soft); color: #d1fae5; }
+    .quiz-opt.wrong { border-color: var(--red); background: var(--red-soft); color: #ffe4e6; }
+
+    /* Bottom Navigation */
+    .bottombar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 30;
+      background: rgba(9, 13, 22, 0.82);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+    }
+
+    .progress-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--btc), #fbbf24);
+      width: 0%;
+      transition: width 0.3s ease;
+      box-shadow: 0 0 12px var(--btc);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      min-width: 66px;
+      text-align: center;
+    }
+
+    .slide-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.28);
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .dot.active {
+      width: 24px;
+      background: var(--btc);
+    }
+
+    /* Modals / Drawers */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.82);
+      backdrop-filter: blur(10px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 1040px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: #101726;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .overview-item {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.7);
+      cursor: pointer;
+      text-align: left;
+      color: var(--text-main);
+      transition: all 0.18s;
+    }
+
+    .overview-item:hover {
+      border-color: var(--btc);
+      transform: translateY(-2px);
+    }
+
+    .overview-item.current {
+      border-color: var(--btc);
+      background: var(--btc-soft);
+    }
+
+    .notes-drawer {
+      position: fixed;
+      right: 20px;
+      bottom: 76px;
+      width: min(400px, calc(100vw - 40px));
+      background: #11192a;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 16px 18px;
+      z-index: 50;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .notes-drawer.open {
+      display: block;
+    }
+
+    /* Scroll Mode */
+    body.scroll-mode {
+      overflow-y: auto;
+    }
+
+    body.scroll-mode .deck {
+      height: auto;
+      padding: 74px 0 80px;
+    }
+
+    body.scroll-mode .slide {
+      position: relative;
+      inset: auto;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      padding: 36px 40px;
+      border-bottom: 1px solid var(--border);
+      overflow: visible;
+    }
+
+    body.scroll-mode .bottombar .nav-controls,
+    body.scroll-mode .bottombar .slide-dots {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-wrap, .two-col, .two-col-even, .three-col, .mini-chain, .network-steps, .quiz-options {
+        grid-template-columns: 1fr;
+      }
+      .slide {
+        padding: 18px 18px;
+        align-items: flex-start;
+      }
+      .slide-dots {
+        display: none;
+      }
+      .brand span.sub {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body>
-  <h1>¡Hola Mundo!</h1>
+  <div class="ambient-bg"></div>
+  <div class="grid-overlay"></div>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">₿</div>
+      <div>Bitcoin: Cómo Funciona <span class="sub">· Guía del Whitepaper (2008)</span></div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn-ghost" id="btnNotes" title="Notas del Whitepaper (N)">Notas</button>
+      <button class="btn-ghost" id="btnOverview" title="Índice de diapositivas (G)">Índice</button>
+      <button class="btn-ghost" id="btnMode" title="Alternar Presentación / Lectura continua">Modo Lectura</button>
+      <a class="btn-ghost" href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener noreferrer">Whitepaper PDF ↗</a>
+    </div>
+  </header>
+
+  <!-- Slides Deck -->
+  <main class="deck" id="deck">
+
+    <!-- SLIDE 1: PORTADA -->
+    <section class="slide active" data-title="Portada: El Whitepaper" data-note="Publicado el 31 de octubre de 2008 por Satoshi Nakamoto en la lista de correo Cryptography bajo el título 'Bitcoin: A Peer-to-Peer Electronic Cash System'. Consta de 9 páginas y 12 secciones.">
+      <div class="slide-inner hero-wrap">
+        <div>
+          <div class="section-pill">Presentación Interactiva · Whitepaper Original</div>
+          <h1>Cómo funciona <span class="accent">Bitcoin</span></h1>
+          <p class="lead">
+            Un sistema de efectivo electrónico usuario-a-usuario (P2P) que permite pagos directos en línea sin pasar por una institución financiera. Aprende paso a paso las 12 secciones de Satoshi Nakamoto con simuladores reales.
+          </p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button class="btn-primary" onclick="nextSlide()">Comenzar presentación →</button>
+            <button class="btn-ghost" onclick="toggleOverview()">Ver las 11 diapositivas</button>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-chip"><strong>Autor:</strong> Satoshi Nakamoto (2008)</div>
+            <div class="meta-chip"><strong>Bloque Génesis:</strong> 3 enero 2009</div>
+            <div class="meta-chip"><strong>Atajos:</strong> ← → navegar · G índice · N notas</div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="genesis-block">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <span style="color:#fff; font-weight:700;">BLOQUE #0 (GÉNESIS)</span>
+              <span class="pill-status pill-ok">INMUTABLE</span>
+            </div>
+            <div class="genesis-row">
+              <span class="genesis-k">Timestamp</span>
+              <span class="genesis-v">2009-01-03 18:15:05 UTC</span>
+            </div>
+            <div class="genesis-row">
+              <span class="genesis-k">Hash</span>
+              <span class="genesis-v">000000000019d6689c085ae165831e93...</span>
+            </div>
+            <div class="genesis-row">
+              <span class="genesis-k">Recompensa</span>
+              <span class="genesis-v">50 BTC (Coinbase)</span>
+            </div>
+            <div class="genesis-row">
+              <span class="genesis-k">Mensaje</span>
+              <span class="genesis-v" style="color:#e2e8f0;">"The Times 03/Jan/2009 Chancellor on brink of second bailout for banks"</span>
+            </div>
+          </div>
+          <div class="card-sm" style="font-size:0.84rem; color:var(--text-muted);">
+            💡 <strong style="color:#fff;">Objetivo:</strong> Sustituir la <em>confianza</em> en intermediarios por <em>prueba criptográfica</em> verificable por cualquier participante.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: ABSTRACT & INTRODUCCIÓN -->
+    <section class="slide" data-title="1. El Problema de la Confianza" data-note="Resumen y Sección 1: Los bancos actúan como terceros de confianza para evitar el doble gasto, pero eso introduce costes de mediación, posibilidad de reversión de pagos y necesidad de recopilar datos personales.">
+      <div class="slide-inner">
+        <div class="section-pill">Abstract & Sección 1 · Introducción</div>
+        <h2>¿Por qué hacía falta un sistema sin intermediarios?</h2>
+        <p class="lead">El comercio en Internet dependía casi por completo de instituciones financieras como terceros de confianza. Satoshi identifica tres limitaciones estructurales de ese modelo:</p>
+
+        <div class="two-col-even">
+          <div class="card">
+            <h3 style="color:var(--red);">Modelo Tradicional (Basado en Confianza)</h3>
+            <ul class="point-list" style="margin-top:14px;">
+              <li><span class="point-icon" style="background:var(--red-soft); color:var(--red);">1</span><div><strong>Pagos reversibles:</strong> Los intermediarios deben mediar disputas; las transacciones nunca son completamente irreversibles.</div></li>
+              <li><span class="point-icon" style="background:var(--red-soft); color:var(--red);">2</span><div><strong>Costes de transacción:</strong> La mediación encarece las operaciones e impide micropagos casuales rentables.</div></li>
+              <li><span class="point-icon" style="background:var(--red-soft); color:var(--red);">3</span><div><strong>Exposición de datos:</strong> Para protegerse del fraude, los comercios piden más información personal de la necesaria al cliente.</div></li>
+            </ul>
+          </div>
+
+          <div class="card card-highlight">
+            <h3 style="color:var(--btc);">La Propuesta de Bitcoin (Prueba Criptográfica)</h3>
+            <ul class="point-list" style="margin-top:14px;">
+              <li><span class="point-icon">✓</span><div><strong>Efectivo electrónico P2P:</strong> Dos partes transaccionan directamente sin un tercero central.</div></li>
+              <li><span class="point-icon">✓</span><div><strong>Irreversibilidad práctica:</strong> Las transacciones computacionalmente imposibles de revertir protegen a los vendedores del fraude.</div></li>
+              <li><span class="point-icon">✓</span><div><strong>El reto central:</strong> ¿Cómo evitar que alguien copie y gaste el mismo archivo digital dos veces (<em>doble gasto</em>) sin un banco central?</div></li>
+            </ul>
+            <div class="quote-box">
+              "Lo que se necesita es un sistema de pagos electrónicos basado en prueba criptográfica en lugar de confianza."
+              <cite>— Satoshi Nakamoto, Sección 1 (Introducción)</cite>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: TRANSACCIONES -->
+    <section class="slide" data-title="2. Transacciones y Firmas" data-note="Sección 2: Una moneda electrónica se define como una cadena de firmas digitales. Sin embargo, un receptor no puede saber por sí solo si un dueño anterior ya firmó otra transacción gastando la misma moneda antes.">
+      <div class="slide-inner">
+        <div class="section-pill">Sección 2 · Transacciones</div>
+        <h2>Una moneda es una <span class="accent">cadena de firmas digitales</span></h2>
+        <div class="two-col">
+          <div>
+            <p class="lead" style="margin-bottom:16px;">Cada propietario transfiere la moneda al siguiente firmando digitalmente un hash de la transacción anterior junto con la clave pública del nuevo propietario.</p>
+            <ul class="point-list">
+              <li><span class="point-icon">1</span><div><strong>Clave Pública (Dirección):</strong> Identifica al destinatario que podrá gastar la moneda en el futuro.</div></li>
+              <li><span class="point-icon">2</span><div><strong>Firma Digital (Clave Privada):</strong> Prueba criptográficamente que el dueño actual autorizó la transferencia.</div></li>
+              <li><span class="point-icon" style="background:var(--red-soft); color:var(--red);">!</span><div><strong>El dilema del doble gasto:</strong> El receptor puede verificar la firma, pero <em>no puede verificar que el remitente no haya enviado la misma moneda a otra persona primero</em>.</div></li>
+            </ul>
+            <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn-ghost active" id="btnTxHonest" onclick="setTxScenario('honest')">Flujo honesto</button>
+              <button class="btn-ghost" id="btnTxDouble" onclick="setTxScenario('double')">Simular Doble Gasto</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 id="txDiagramTitle">Cadena de Firmas Digitales (Sec. 2)</h3>
+            <p id="txDiagramDesc" style="font-size:0.84rem; color:var(--text-muted); margin-bottom:14px;">Cada bloque de transacción incluye la clave pública del siguiente dueño y la firma del dueño anterior.</p>
+            <svg id="txSvg" viewBox="0 0 560 280" width="100%" style="background:#0a0f1c; border-radius:12px; border:1px solid var(--border);">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#f7931a" />
+                </marker>
+                <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e" />
+                </marker>
+              </defs>
+              <!-- Tx1 -->
+              <rect x="20" y="35" width="150" height="115" rx="10" fill="#131c2e" stroke="#38bdf8" stroke-width="1.5"/>
+              <text x="95" y="57" fill="#38bdf8" font-size="12" font-weight="700" text-anchor="middle">Transacción 1</text>
+              <text x="32" y="80" fill="#94a3b8" font-size="10">Clave Púb: Propietario 1</text>
+              <text x="32" y="98" fill="#94a3b8" font-size="10">Hash(Tx0 + Pub1)</text>
+              <rect x="32" y="112" width="126" height="24" rx="5" fill="rgba(56,189,248,0.12)"/>
+              <text x="95" y="128" fill="#e2e8f0" font-size="10" text-anchor="middle">Firma Propietario 0</text>
+
+              <!-- Arrow 1->2 -->
+              <line x1="170" y1="92" x2="205" y2="92" stroke="#f7931a" stroke-width="2" marker-end="url(#arrow)"/>
+
+              <!-- Tx2 -->
+              <rect x="210" y="35" width="150" height="115" rx="10" fill="#131c2e" stroke="#f7931a" stroke-width="1.5"/>
+              <text x="285" y="57" fill="#f7931a" font-size="12" font-weight="700" text-anchor="middle">Transacción 2</text>
+              <text x="222" y="80" fill="#94a3b8" font-size="10">Clave Púb: Propietario 2</text>
+              <text x="222" y="98" fill="#94a3b8" font-size="10">Hash(Tx1 + Pub2)</text>
+              <rect x="222" y="112" width="126" height="24" rx="5" fill="rgba(247,147,26,0.14)"/>
+              <text x="285" y="128" fill="#fde68a" font-size="10" text-anchor="middle">Firma Propietario 1</text>
+
+              <!-- Arrow 2->3 (Honest) -->
+              <g id="txHonestGroup">
+                <line x1="360" y1="92" x2="392" y2="92" stroke="#f7931a" stroke-width="2" marker-end="url(#arrow)"/>
+                <rect x="396" y="35" width="144" height="115" rx="10" fill="#131c2e" stroke="#10b981" stroke-width="1.5"/>
+                <text x="468" y="57" fill="#10b981" font-size="12" font-weight="700" text-anchor="middle">Transacción 3</text>
+                <text x="408" y="80" fill="#94a3b8" font-size="10">Clave Púb: Propietario 3</text>
+                <text x="408" y="98" fill="#94a3b8" font-size="10">Hash(Tx2 + Pub3)</text>
+                <rect x="408" y="112" width="120" height="24" rx="5" fill="rgba(16,185,129,0.15)"/>
+                <text x="468" y="128" fill="#a7f3d0" font-size="10" text-anchor="middle">Firma Propietario 2</text>
+                <text x="280" y="210" fill="#94a3b8" font-size="12" text-anchor="middle">Sin un orden público cronológico, ¿cómo sabe el Propietario 3</text>
+                <text x="280" y="228" fill="#f7931a" font-size="12" font-weight="700" text-anchor="middle">que el Propietario 2 no firmó otra Tx3 antes?</text>
+              </g>
+
+              <!-- Double Spend Fork -->
+              <g id="txDoubleGroup" style="display:none;">
+                <line x1="360" y1="75" x2="392" y2="55" stroke="#10b981" stroke-width="2" marker-end="url(#arrow)"/>
+                <line x1="360" y1="110" x2="392" y2="180" stroke="#f43f5e" stroke-width="2" marker-end="url(#arrowRed)"/>
+                <rect x="396" y="16" width="144" height="82" rx="10" fill="#131c2e" stroke="#10b981" stroke-width="1.5"/>
+                <text x="468" y="40" fill="#10b981" font-size="11" font-weight="700" text-anchor="middle">Tx3-A → Alicia</text>
+                <text x="468" y="58" fill="#cbd5e1" font-size="10" text-anchor="middle">Firma válida ✓</text>
+                <text x="468" y="76" fill="#94a3b8" font-size="9" text-anchor="middle">¿Llegó primero?</text>
+
+                <rect x="396" y="146" width="144" height="82" rx="10" fill="#1f121d" stroke="#f43f5e" stroke-width="1.5"/>
+                <text x="468" y="170" fill="#f43f5e" font-size="11" font-weight="700" text-anchor="middle">Tx3-B → Atacante</text>
+                <text x="468" y="188" fill="#fecdd3" font-size="10" text-anchor="middle">Firma también válida ✓</text>
+                <text x="468" y="206" fill="#fda4af" font-size="9" text-anchor="middle">¡Conflicto de doble gasto!</text>
+
+                <text x="190" y="210" fill="#fda4af" font-size="11" font-weight="700" text-anchor="middle">Solución necesaria: un reloj público</text>
+                <text x="190" y="226" fill="#94a3b8" font-size="11" text-anchor="middle">que ordene qué Tx ocurrió antes.</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: TIMESTAMP SERVER & SHA-256 -->
+    <section class="slide" data-title="3. Timestamp y SHA-256" data-note="Sección 3: Para evitar el doble gasto necesitamos que todos estén de acuerdo en el orden histórico de las transacciones. Un servidor de marcas de tiempo toma el hash de un bloque y lo encadena con el hash anterior.">
+      <div class="slide-inner">
+        <div class="section-pill">Sección 3 · Servidor de Marcas de Tiempo</div>
+        <h2>Ordenar la historia con <span class="accent">Hashes Encadenados</span></h2>
+        <div class="two-col">
+          <div>
+            <p class="lead" style="margin-bottom:14px;">Para saber qué transacción ocurrió primero, la red necesita un sistema distribuido de <strong>marcas de tiempo (timestamp)</strong>:</p>
+            <ul class="point-list">
+              <li><span class="point-icon">1</span><div>Toma un bloque de transacciones y calcula su <strong>hash criptográfico (SHA-256)</strong>, una huella digital única de 256 bits (64 caracteres hex).</div></li>
+              <li><span class="point-icon">2</span><div>Publica ese hash ampliamente (como en un periódico o en la red P2P), demostrando que esos datos existían en ese instante.</div></li>
+              <li><span class="point-icon">3</span><div>Cada marca de tiempo <strong>incluye el hash anterior</strong> en su cálculo, formando una cadena donde cada nuevo bloque refuerza todos los anteriores.</div></li>
+            </ul>
+            <div class="card-sm" style="margin-top:16px;">
+              <strong style="color:var(--cyan);">Propiedad clave (Efecto Avalancha):</strong> Cambiar un solo carácter o una tilde transforma completamente el hash resultante de forma impredecible.
+            </div>
+          </div>
+
+          <div class="card card-highlight">
+            <h3>Laboratorio en vivo: Hash SHA-256 real</h3>
+            <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:12px;">Escribe cualquier texto (p. ej. una transacción) y observa cómo cambia su huella SHA-256 al instante:</p>
+            <label class="field-label" for="shaInput">Datos de entrada</label>
+            <textarea id="shaInput" class="textarea-field" rows="3">Alicia paga 1.5 BTC a Roberto | HashPrevio: 0000ab81...</textarea>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin:12px 0 6px;">
+              <label class="field-label" style="margin:0;">Resultado SHA-256 (256 bits / 64 hex)</label>
+              <span id="shaDiffBadge" style="font-size:0.75rem; color:var(--cyan);"></span>
+            </div>
+            <div id="shaOutput" class="hash-output">Calculando...</div>
+            <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn-ghost" onclick="setShaPreset('Alicia paga 1.5 BTC a Roberto | HashPrevio: 0000ab81...')">Ejemplo original</button>
+              <button class="btn-ghost" onclick="setShaPreset('Alicia paga 1.6 BTC a Roberto | HashPrevio: 0000ab81...')">Cambiar 1.5 → 1.6</button>
+              <button class="btn-ghost" onclick="setShaPreset('Satoshi Nakamoto')">"Satoshi Nakamoto"</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: PROOF OF WORK -->
+    <section class="slide" data-title="4. Prueba de Trabajo (PoW)" data-note="Sección 4: Para implementar el servidor de marcas de tiempo de forma P2P sin un dueño central, Bitcoin usa Prueba de Trabajo (como Hashcash de Adam Back): buscar un Nonce tal que el hash SHA-256 comience por cierto número de ceros.">
+      <div class="slide-inner">
+        <div class="section-pill">Sección 4 · Prueba de Trabajo (Proof-of-Work)</div>
+        <h2>Minado: <span class="accent">Una CPU, un voto</span></h2>
+        <div class="two-col">
+          <div>
+            <p class="lead" style="margin-bottom:12px;">¿Cómo decidir qué cadena es válida sin que un atacante cree millones de identidades falsas (ataque Sybil)?</p>
+            <ul class="point-list">
+              <li><span class="point-icon">⚙</span><div><strong>El acertijo (Nonce):</strong> Los nodos incrementan un número llamado <em>Nonce</em> dentro del bloque hasta que su SHA-256 empiece por varios ceros.</div></li>
+              <li><span class="point-icon">⚡</span><div><strong>Difícil de hallar, trivial de verificar:</strong> Requiere trabajo computacional real, pero cualquiera lo verifica con un único hash.</div></li>
+              <li><span class="point-icon">⛓</span><div><strong>La cadena más larga:</strong> Representa la mayor prueba de trabajo acumulada. Modificar un bloque pasado obliga a reminar ese bloque <em>y todos los posteriores</em>.</div></li>
+            </ul>
+
+            <div class="mini-chain" id="miniChain">
+              <div class="block-card" id="bCard1">
+                <div class="block-header"><span>Bloque #1</span><span class="pill-status pill-ok" id="bStat1">VÁLIDO</span></div>
+                <label class="field-label">Datos (edítalo para probar)</label>
+                <input class="input-field" id="bData1" value="Tx: Alicia → Bob (2 BTC)" oninput="updateMiniChain()" style="padding:5px 8px; font-size:0.75rem;">
+                <div class="mono" style="font-size:0.68rem; color:var(--text-muted); margin-top:6px;">Prev: 00000000</div>
+                <div class="mono" style="font-size:0.68rem; color:var(--cyan); margin-top:2px;" id="bHash1">Hash: 00a9...</div>
+              </div>
+              <div class="block-card" id="bCard2">
+                <div class="block-header"><span>Bloque #2</span><span class="pill-status pill-ok" id="bStat2">VÁLIDO</span></div>
+                <div class="mono" style="font-size:0.73rem; color:#cbd5e1; margin-bottom:6px;">Tx: Bob → Carla (1 BTC)</div>
+                <div class="mono" style="font-size:0.68rem; color:var(--text-muted);" id="bPrev2">Prev: 00a9...</div>
+                <div class="mono" style="font-size:0.68rem; color:var(--cyan); margin-top:2px;" id="bHash2">Hash: 00f3...</div>
+              </div>
+              <div class="block-card" id="bCard3">
+                <div class="block-header"><span>Bloque #3</span><span class="pill-status pill-ok" id="bStat3">VÁLIDO</span></div>
+                <div class="mono" style="font-size:0.73rem; color:#cbd5e1; margin-bottom:6px;">Tx: Carla → Diego (0.5 BTC)</div>
+                <div class="mono" style="font-size:0.68rem; color:var(--text-muted);" id="bPrev3">Prev: 00f3...</div>
+                <div class="mono" style="font-size:0.68rem; color:var(--cyan); margin-top:2px;" id="bHash3">Hash: 004c...</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-highlight">
+            <h3>Simulador de Minado en Vivo</h3>
+            <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:12px;">Encuentra un <strong>Nonce</strong> cuyo SHA-256 empiece por el prefijo objetivo:</p>
+            <div style="display:grid; grid-template-columns: 1fr 120px; gap:10px; margin-bottom:10px;">
+              <div>
+                <label class="field-label" for="powData">Transacciones del Bloque</label>
+                <input id="powData" class="input-field" value="Coinbase: 3.125 BTC → Minero | Alicia → Eva 0.4 BTC">
+              </div>
+              <div>
+                <label class="field-label" for="powDiff">Dificultad (ceros)</label>
+                <select id="powDiff">
+                  <option value="1">1 cero (0...)</option>
+                  <option value="2">2 ceros (00...)</option>
+                  <option value="3" selected>3 ceros (000...)</option>
+                  <option value="4">4 ceros (0000...)</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:10px;">
+              <div>
+                <label class="field-label" for="powNonce">Nonce</label>
+                <input id="powNonce" type="number" class="input-field" value="0">
+              </div>
+              <div style="display:flex; align-items:flex-end;">
+                <button class="btn-primary" id="btnMine" style="width:100%; justify-content:center;" onclick="mineBlock()">⛏ Minar Bloque</button>
+              </div>
+            </div>
+            <label class="field-label">Hash resultante</label>
+            <div id="powHash" class="hash-output">Pulsa "Minar Bloque" para buscar el Nonce...</div>
+            <div id="powStats" style="margin-top:8px; font-size:0.8rem; color:var(--text-muted); display:flex; justify-content:space-between;">
+              <span>Intentos: 0</span>
+              <span>Tiempo: —</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: LA RED P2P -->
+    <section class="slide" data-title="5. La Red y el Consenso" data-note="Sección 5: Los 6 pasos exactos mediante los que opera la red Bitcoin. Si dos nodos difunden bloques distintos a la vez, la red trabaja temporalmente en ambos hasta que uno crece más largo y gana por consenso.">
+      <div class="slide-inner">
+        <div class="section-pill">Sección 5 · La Red P2P</div>
+        <h2>Los <span class="accent">6 pasos</span> del protocolo de red</h2>
+        <div class="two-col">
+          <div class="network-steps" id="netSteps">
+            <div class="net-step active" onclick="selectNetStep(0)">
+              <div class="net-num">1</div>
+              <div><strong>Difusión de Tx</strong><div style="font-size:0.8rem; color:var(--text-muted);">Las nuevas transacciones se transmiten a todos los nodos de la red.</div></div>
+            </div>
+            <div class="net-step" onclick="selectNetStep(1)">
+              <div class="net-num">2</div>
+              <div><strong>Recolección en bloque</strong><div style="font-size:0.8rem; color:var(--text-muted);">Cada nodo agrupa las transacciones pendientes (mempool) en un bloque candidato.</div></div>
+            </div>
+            <div class="net-step" onclick="selectNetStep(2)">
+              <div class="net-num">3</div>
+              <div><strong>Búsqueda de PoW</strong><div style="font-size:0.8rem; color:var(--text-muted);">Cada nodo compite buscando una prueba de trabajo válida para su bloque.</div></div>
+            </div>
+            <div class="net-step" onclick="selectNetStep(3)">
+              <div class="net-num">4</div>
+              <div><strong>Anuncio del bloque</strong><div style="font-size:0.8rem; color:var(--text-muted);">Cuando un nodo encuentra el PoW, difunde el bloque completo a toda la red.</div></div>
+            </div>
+            <div class="net-step" onclick="selectNetStep(4)">
+              <div class="net-num">5</div>
+              <div><strong>Validación estricta</strong><div style="font-size:0.8rem; color:var(--text-muted);">Los nodos aceptan el bloque solo si todas sus transacciones son válidas y no han sido gastadas.</div></div>
+            </div>
+            <div class="net-step" onclick="selectNetStep(5)">
+              <div class="net-num">6</div>
+              <div><strong>Aceptación implícita</strong><div style="font-size:0.8rem; color:var(--text-muted);">Expresan su aceptación empezando a minar el siguiente bloque sobre el hash del bloque aceptado.</div></div>
+            </div>
+          </div>
+
+          <div class="card card-highlight">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <h3 id="netStageTitle" style="margin:0;">Paso 1: Transacciones difundidas por gossip</h3>
+              <button class="btn-ghost" onclick="nextNetStep()">Siguiente paso →</button>
+            </div>
+            <p id="netStageDesc" style="font-size:0.86rem; color:var(--text-muted); margin-bottom:14px;">
+              Un usuario firma una transacción y la envía a sus pares conectados, que la validan y reenvían exponencialmente por toda la malla P2P.
+            </p>
+            <svg id="netSvg" viewBox="0 0 480 240" width="100%" style="background:#090e1a; border-radius:12px; border:1px solid var(--border);">
+              <!-- Connections -->
+              <g stroke="rgba(148,163,184,0.22)" stroke-width="1.5">
+                <line x1="90" y1="60" x2="240" y2="50"/>
+                <line x1="90" y1="60" x2="120" y2="175"/>
+                <line x1="240" y1="50" x2="390" y2="75"/>
+                <line x1="240" y1="50" x2="230" y2="170"/>
+                <line x1="120" y1="175" x2="230" y2="170"/>
+                <line x1="230" y1="170" x2="390" y2="75"/>
+                <line x1="230" y1="170" x2="375" y2="185"/>
+                <line x1="390" y1="75" x2="375" y2="185"/>
+              </g>
+              <!-- Nodes -->
+              <g id="netNodes">
+                <circle cx="90" cy="60" r="22" fill="#131c2e" stroke="#38bdf8" stroke-width="2"/>
+                <text x="90" y="64" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">Nodo A</text>
+
+                <circle id="nodeWinner" cx="240" cy="50" r="24" fill="#131c2e" stroke="#f7931a" stroke-width="2"/>
+                <text x="240" y="54" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">Nodo B</text>
+
+                <circle cx="390" cy="75" r="22" fill="#131c2e" stroke="#38bdf8" stroke-width="2"/>
+                <text x="390" y="79" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">Nodo C</text>
+
+                <circle cx="120" cy="175" r="22" fill="#131c2e" stroke="#38bdf8" stroke-width="2"/>
+                <text x="120" y="179" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">Nodo D</text>
+
+                <circle cx="230" cy="170" r="22" fill="#131c2e" stroke="#38bdf8" stroke-width="2"/>
+                <text x="230" y="174" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">Nodo E</text>
+
+                <circle cx="375" cy="185" r="22" fill="#131c2e" stroke="#38bdf8" stroke-width="2"/>
+                <text x="375" y="189" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">Nodo F</text>
+              </g>
+              <!-- Dynamic Banner -->
+              <rect x="20" y="205" width="440" height="24" rx="6" fill="rgba(247,147,26,0.12)" stroke="rgba(247,147,26,0.35)"/>
+              <text id="netSvgStatus" x="240" y="221" fill="#fde68a" font-size="11" font-weight="600" text-anchor="middle">Tx nueva → Nodo A → reenviada a B, D, E, C, F</text>
+            </svg>
+            <div style="margin-top:10px; font-size:0.8rem; color:var(--text-muted);">
+              <strong>¿Y si hay un empate (fork)?</strong> Cada nodo conserva ambas ramas y trabaja en la primera que recibió; en cuanto una rama consigue el siguiente bloque, pasa a ser la más larga y todos cambian a ella.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: INCENTIVOS & HALVING -->
+    <section class="slide" data-title="6. Incentivos y Emisión" data-note="Sección 6: Por convención, la primera transacción de un bloque crea monedas nuevas para su creador (Coinbase). Esto sustituye a un banco emisor y alinea el interés económico con la seguridad de la red.">
+      <div class="slide-inner">
+        <div class="section-pill">Sección 6 · Incentivos Económicos</div>
+        <h2>¿Por qué los mineros gastan electricidad en ser honestos?</h2>
+        <div class="two-col">
+          <div>
+            <p class="lead" style="margin-bottom:14px;">Satoshi combinó teoría de juegos y emisión monetaria en dos fuentes de ingresos para el creador de cada bloque:</p>
+            <ul class="point-list">
+              <li><span class="point-icon">₿</span><div><strong>Subsidio por bloque (Coinbase):</strong> La primera transacción de cada bloque emite monedas nuevas. Empezó en 50 BTC y se reduce a la mitad cada 210.000 bloques (~4 años, <em>Halving</em>).</div></li>
+              <li><span class="point-icon">⇄</span><div><strong>Comisiones de transacción:</strong> Si el valor de salida de una transacción es menor que su entrada, la diferencia es una tarifa para el minero.</div></li>
+              <li><span class="point-icon">🛡</span><div><strong>Seguridad por incentivo:</strong> Si un atacante reuniera más poder de cómputo que toda la red honesta, le resultaría más rentable usarlo para minar honestamente que para destruir el valor de sus propias monedas.</div></li>
+            </ul>
+          </div>
+
+          <div class="card card-highlight">
+            <h3>Simulador de Emisión y Halving (Límite 21M BTC)</h3>
+            <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:12px;">Desliza por las eras de Bitcoin para ver cómo cae la inflación y toman el relevo las comisiones:</p>
+            <label class="field-label" for="halvingSlider">Era de Halving: <span id="eraLabel" style="color:var(--btc);">Era 1 (2009)</span></label>
+            <input id="halvingSlider" type="range" min="0" max="6" value="4" oninput="updateHalving(this.value)">
+            <div class="two-col-even" style="margin-top:14px; gap:12px;">
+              <div class="card-sm">
+                <div style="font-size:0.75rem; color:var(--text-muted);">Recompensa por bloque</div>
+                <div id="halvReward" class="mono" style="font-size:1.45rem; font-weight:800; color:var(--btc);">3.125 BTC</div>
+              </div>
+              <div class="card-sm">
+                <div style="font-size:0.75rem; color:var(--text-muted);">Suministro emitido aprox.</div>
+                <div id="halvSupply" class="mono" style="font-size:1.45rem; font-weight:800; color:var(--green);">96.88%</div>
+              </div>
+            </div>
+            <div style="margin-top:14px;">
+              <div style="display:flex; justify-content:space-between; font-size:0.76rem; color:var(--text-muted); margin-bottom:5px;">
+                <span>Progreso hacia 21,000,000 BTC</span>
+                <span id="halvBtcTotal" class="mono">~20.34M BTC</span>
+              </div>
+              <div style="height:12px; background:#090d16; border-radius:999px; overflow:hidden; border:1px solid var(--border);">
+                <div id="halvBar" style="height:100%; width:96.88%; background:linear-gradient(90deg, var(--btc), var(--green)); transition:width 0.25s;"></div>
+              </div>
+            </div>
+            <div style="margin-top:12px; font-size:0.8rem; color:var(--text-muted);">
+              Una vez emitidos todos los bitcoins, el incentivo pasa 100% a las <strong>comisiones de transacción</strong>, completamente libre de inflación.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: MERKLE TREES & SPV -->
+    <section class="slide" data-title="7-8. Árboles de Merkle y SPV" data-note="Secciones 7 y 8: Los árboles de Merkle permiten podar transacciones antiguas gastadas (ahorrando espacio en disco) y permiten a móviles/carteras ligeras (SPV) verificar un pago con apenas unos pocos hashes.">
+      <div class="slide-inner">
+        <div class="section-pill">Secciones 7 y 8 · Poda de Disco & Verificación SPV</div>
+        <h2><span class="accent">Árboles de Merkle</span> y Clientes Ligeros (SPV)</h2>
+        <div class="two-col">
+          <div>
+            <p class="lead" style="margin-bottom:14px;">¿Necesita tu móvil descargar cientos de gigabytes de historial para verificar que te han pagado?</p>
+            <ul class="point-list">
+              <li><span class="point-icon">🌳</span><div><strong>Árbol de Merkle (Sec. 7):</strong> Todas las transacciones del bloque se emparejan y hashean en árbol hasta obtener una sola <strong>Raíz de Merkle</strong> en la cabecera del bloque (~80 bytes).</div></li>
+              <li><span class="point-icon">✂</span><div><strong>Recuperar espacio (Pruning):</strong> Las ramas antiguas cuyas monedas ya se gastaron pueden descartarse sin invalidar el hash del bloque.</div></li>
+              <li><span class="point-icon">📱</span><div><strong>Verificación Simplificada SPV (Sec. 8):</strong> Una cartera ligera solo descarga las <em>cabeceras de bloque</em> y solicita la pequeña <em>rama de Merkle</em> que conecta su transacción con la raíz.</div></li>
+            </ul>
+          </div>
+
+          <div class="card card-highlight">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <h3 style="margin:0;">Prueba de Merkle Interactiva (SPV)</h3>
+              <span style="font-size:0.75rem; color:var(--cyan);">Haz clic en una Tx</span>
+            </div>
+            <div class="merkle-grid" id="merkleTree">
+              <div class="merkle-level">
+                <div class="merkle-node computed" id="mRoot" style="max-width:280px;">
+                  <strong>Raíz de Merkle (en Cabecera)</strong><br>
+                  <span style="opacity:0.85;">Hash(H_AB + H_CD)</span>
+                </div>
+              </div>
+              <div class="merkle-level">
+                <div class="merkle-node" id="mHAB"><strong>Hash AB</strong><br>Hash(H_A + H_B)</div>
+                <div class="merkle-node" id="mHCD"><strong>Hash CD</strong><br>Hash(H_C + H_D)</div>
+              </div>
+              <div class="merkle-level">
+                <div class="merkle-node tx-btn" id="mTx0" onclick="selectMerkleTx(0)"><strong>Tx A</strong><br>3a8f...</div>
+                <div class="merkle-node tx-btn" id="mTx1" onclick="selectMerkleTx(1)"><strong>Tx B</strong><br>9c12...</div>
+                <div class="merkle-node tx-btn" id="mTx2" onclick="selectMerkleTx(2)"><strong>Tx C</strong><br>7e04...</div>
+                <div class="merkle-node tx-btn" id="mTx3" onclick="selectMerkleTx(3)"><strong>Tx D</strong><br>5b91...</div>
+              </div>
+            </div>
+            <div id="merkleExplain" class="card-sm" style="margin-top:14px; font-size:0.81rem; color:#cbd5e1;">
+              Selecciona cualquier transacción arriba para ver los 2 únicos hashes hermanos que necesita una cartera SPV para verificar su inclusión.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: UTXO & PRIVACIDAD -->
+    <section class="slide" data-title="9-10. UTXO y Privacidad" data-note="Sección 9: Las transacciones tienen múltiples entradas y salidas para combinar o dividir valor (dando cambio). Sección 10: Bitcoin separa la identidad pública de las claves, pero todas las transacciones son públicas.">
+      <div class="slide-inner">
+        <div class="section-pill">Secciones 9 y 10 · Valor UTXO & Privacidad</div>
+        <h2>Dividir valor (UTXO) y el <span class="accent">Modelo de Privacidad</span></h2>
+        <div class="two-col-even">
+          <div class="card">
+            <h3>Combinar y Dividir Valor (Sec. 9)</h3>
+            <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:14px;">
+              En lugar de crear monedas fijas para cada céntimo, Bitcoin funciona como billetes físicos (<strong>UTXO</strong>: salidas no gastadas): gastas entradas completas y generas una salida de <em>cambio</em> hacia ti mismo.
+            </p>
+            <div style="background:#0a0f1c; border:1px solid var(--border); border-radius:12px; padding:14px;">
+              <div style="display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:center;">
+                <div>
+                  <div style="font-size:0.72rem; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Entradas (Inputs)</div>
+                  <div class="card-sm mono" style="font-size:0.78rem; margin-bottom:6px; border-color:var(--cyan);">UTXO #1: 0.60 BTC</div>
+                  <div class="card-sm mono" style="font-size:0.78rem; border-color:var(--cyan);">UTXO #2: 0.50 BTC</div>
+                  <div style="font-size:0.76rem; color:var(--cyan); margin-top:6px;">Total: <strong>1.10 BTC</strong></div>
+                </div>
+                <div style="font-size:1.3rem; color:var(--btc); font-weight:800;">→</div>
+                <div>
+                  <div style="font-size:0.72rem; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Salidas (Outputs)</div>
+                  <div class="card-sm mono" style="font-size:0.78rem; margin-bottom:6px; border-color:var(--green);">Pago tienda: 0.85 BTC</div>
+                  <div class="card-sm mono" style="font-size:0.78rem; margin-bottom:6px; border-color:var(--btc);">Cambio (tuyo): 0.24 BTC</div>
+                  <div style="font-size:0.76rem; color:var(--text-muted);">Comisión minero: <strong style="color:#fff;">0.01 BTC</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-highlight">
+            <h3>Privacidad: Bancos vs. Bitcoin (Sec. 10)</h3>
+            <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:12px;">
+              Como el libro contable es público, Bitcoin protege la privacidad rompiendo el vínculo entre <strong>identidad real</strong> y <strong>claves públicas</strong> (seudonimato).
+            </p>
+            <svg viewBox="0 0 460 175" width="100%" style="background:#0a0f1c; border-radius:12px; border:1px solid var(--border);">
+              <!-- Traditional -->
+              <text x="16" y="24" fill="#94a3b8" font-size="11" font-weight="700">Modelo de Privacidad Tradicional</text>
+              <rect x="16" y="34" width="76" height="34" rx="6" fill="#131c2e" stroke="#64748b"/>
+              <text x="54" y="55" fill="#e2e8f0" font-size="10" text-anchor="middle">Identidad</text>
+              <line x1="92" y1="51" x2="112" y2="51" stroke="#64748b" stroke-width="1.5"/>
+              <rect x="112" y="34" width="94" height="34" rx="6" fill="#131c2e" stroke="#64748b"/>
+              <text x="159" y="55" fill="#e2e8f0" font-size="10" text-anchor="middle">Transacciones</text>
+              <line x1="206" y1="51" x2="226" y2="51" stroke="#64748b" stroke-width="1.5"/>
+              <rect x="226" y="34" width="104" height="34" rx="6" fill="#1e293b" stroke="#f43f5e"/>
+              <text x="278" y="55" fill="#fda4af" font-size="10" text-anchor="middle">Tercero Confiado</text>
+              <line x1="340" y1="28" x2="340" y2="74" stroke="#f43f5e" stroke-width="2.5"/>
+              <text x="398" y="55" fill="#94a3b8" font-size="10" text-anchor="middle">Público (oculto)</text>
+
+              <!-- Bitcoin -->
+              <text x="16" y="104" fill="#f7931a" font-size="11" font-weight="700">Modelo de Privacidad Bitcoin</text>
+              <rect x="16" y="114" width="78" height="34" rx="6" fill="#131c2e" stroke="#10b981"/>
+              <text x="55" y="135" fill="#a7f3d0" font-size="10" text-anchor="middle">Identidad</text>
+              <line x1="106" y1="108" x2="106" y2="154" stroke="#10b981" stroke-width="2.5"/>
+              <rect x="118" y="114" width="110" height="34" rx="6" fill="#131c2e" stroke="#f7931a"/>
+              <text x="173" y="135" fill="#fde68a" font-size="10" text-anchor="middle">Transacciones</text>
+              <line x1="228" y1="131" x2="256" y2="131" stroke="#f7931a" stroke-width="1.5"/>
+              <rect x="256" y="114" width="184" height="34" rx="6" fill="rgba(247,147,26,0.12)" stroke="#f7931a"/>
+              <text x="348" y="135" fill="#fff" font-size="10" text-anchor="middle">Público (como la bolsa)</text>
+            </svg>
+            <div style="margin-top:10px; font-size:0.8rem; color:var(--text-muted);">
+              <strong>Recomendación del whitepaper:</strong> Usar un <em>nuevo par de claves para cada transacción</em> para evitar que múltiples pagos se vinculen a un mismo dueño.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: CALCULATIONS -->
+    <section class="slide" data-title="11. Cálculos de Seguridad" data-note="Sección 11: Satoshi modela la carrera entre la cadena honesta y un atacante como un paseo aleatorio binomial (problema de la ruina del jugador) y una distribución de Poisson para el avance del atacante.">
+      <div class="slide-inner">
+        <div class="section-pill">Sección 11 · Cálculos Matemáticos</div>
+        <h2>¿Cuántas confirmaciones hacen <span class="accent">seguro</span> un pago?</h2>
+        <div class="two-col">
+          <div>
+            <p class="lead" style="margin-bottom:14px;">Satoshi modeló la carrera entre la cadena honesta y un atacante con fracción de hashpower <strong>q &lt; p</strong> tras <strong>z</strong> bloques de confirmación:</p>
+            <div class="card-sm mono" style="font-size:0.82rem; color:var(--cyan); margin-bottom:14px; line-height:1.7;">
+              λ = z · (q / p)<br>
+              P(éxito) = 1 − Σ<sub>k=0..z</sub> [ (λ<sup>k</sup>·e<sup>−λ</sup> / k!) · (1 − (q/p)<sup>z−k</sup>) ]
+            </div>
+            <ul class="point-list">
+              <li><span class="point-icon">📉</span><div><strong>Caída exponencial:</strong> Si el atacante tiene menos del 50% del cómputo (<em>q &lt; 0.5</em>), su probabilidad de alcanzar a la cadena honesta cae exponencialmente con cada bloque nuevo.</div></li>
+              <li><span class="point-icon">6</span><div><strong>Regla de las 6 confirmaciones:</strong> Incluso con un atacante enorme controlando el 10% de toda la red mundial, tras 6 bloques la probabilidad de revertir el pago es inferior al <strong>0.03%</strong>.</div></li>
+            </ul>
+          </div>
+
+          <div class="card card-highlight">
+            <h3>Calculadora Exacta de Satoshi (Sec. 11)</h3>
+            <div style="margin-bottom:12px;">
+              <label class="field-label" for="qSlider">Poder de cómputo del atacante (q): <strong id="qVal" style="color:var(--btc);">10%</strong></label>
+              <input id="qSlider" type="range" min="5" max="45" step="5" value="10" oninput="updateSec11()">
+            </div>
+            <div style="margin-bottom:14px;">
+              <label class="field-label" for="zSlider">Confirmaciones esperadas (z bloques): <strong id="zVal" style="color:var(--cyan);">6</strong></label>
+              <input id="zSlider" type="range" min="0" max="12" step="1" value="6" oninput="updateSec11()">
+            </div>
+
+            <div class="card-sm" style="text-align:center; padding:16px;">
+              <div style="font-size:0.78rem; color:var(--text-muted); text-transform:uppercase;">Probabilidad de éxito del atacante</div>
+              <div id="sec11Prob" class="mono" style="font-size:2rem; font-weight:800; color:var(--green); margin:4px 0;">0.02428%</div>
+              <div id="sec11Verdict" style="font-size:0.82rem; color:#cbd5e1;">Riesgo despreciable (< 0.1%). Estándar recomendado para pagos altos.</div>
+            </div>
+
+            <div style="margin-top:12px; display:grid; grid-template-columns:repeat(4,1fr); gap:8px; text-align:center; font-size:0.74rem;" id="sec11MiniTable">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: CONCLUSIÓN & QUIZ -->
+    <section class="slide" data-title="12. Conclusión y Repaso" data-note="Sección 12: Bitcoin demuestra que una red P2P sin coordinación central puede mantener un registro público inmutable, resistente al doble gasto y abierto a cualquier participante.">
+      <div class="slide-inner">
+        <div class="section-pill">Sección 12 · Conclusión & Repaso</div>
+        <h2>Todo encaja como un <span class="accent">reloj descentralizado</span></h2>
+        <div class="two-col">
+          <div>
+            <p class="lead" style="margin-bottom:14px;">El genio de Satoshi no fue inventar cada pieza por separado, sino unirlas en un equilibrio económico y criptográfico robusto:</p>
+            <div style="display:grid; gap:10px;">
+              <div class="card-sm"><strong>1. Firmas digitales (Sec. 2):</strong> Prueban propiedad de las monedas.</div>
+              <div class="card-sm"><strong>2. Hash + PoW (Sec. 3-4):</strong> Ordenan la historia e impiden reescribir el pasado.</div>
+              <div class="card-sm"><strong>3. Red P2P + Regla cadena más larga (Sec. 5):</strong> Logran consenso sin servidores centrales.</div>
+              <div class="card-sm"><strong>4. Incentivos + Merkle + SPV (Sec. 6-8):</strong> Financian la seguridad y mantienen el sistema ligero y escalable.</div>
+            </div>
+            <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn-primary" href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Leer Whitepaper Original (PDF) ↗</a>
+              <button class="btn-ghost" onclick="goToSlide(0)">Volver al inicio ↺</button>
+            </div>
+          </div>
+
+          <div class="card card-highlight">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h3 style="margin:0;">Mini-Test del Whitepaper</h3>
+              <span id="quizScore" class="mono" style="font-size:0.82rem; color:var(--btc);">Pregunta 1 / 4</span>
+            </div>
+            <p id="quizQ" style="margin-top:12px; font-weight:600; font-size:0.96rem;"></p>
+            <div class="quiz-options" id="quizOpts"></div>
+            <div id="quizFeedback" style="margin-top:12px; font-size:0.83rem; color:var(--text-muted); min-height:22px;"></div>
+            <div style="margin-top:10px; display:flex; justify-content:flex-end;">
+              <button class="btn-ghost" id="btnNextQuiz" onclick="nextQuiz()" style="display:none;">Siguiente pregunta →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Bar -->
+  <footer class="bottombar">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div style="font-size:0.82rem; color:var(--text-muted);" id="currentTitleDisplay">Portada: El Whitepaper</div>
+    <div class="slide-dots" id="slideDots"></div>
+    <div class="nav-controls">
+      <button class="btn-ghost" id="btnPrev" onclick="prevSlide()">← Anterior</button>
+      <div class="slide-counter" id="slideCounter">01 / 11</div>
+      <button class="btn-primary" id="btnNext" onclick="nextSlide()">Siguiente →</button>
+    </div>
+  </footer>
+
+  <!-- Speaker Notes / Whitepaper Drawer -->
+  <aside class="notes-drawer" id="notesDrawer">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <strong style="color:var(--btc); font-size:0.85rem;">NOTA DEL WHITEPAPER</strong>
+      <button class="btn-ghost" style="padding:2px 8px; font-size:0.75rem;" onclick="toggleNotes()">Cerrar</button>
+    </div>
+    <p id="notesText" style="font-size:0.86rem; color:#dbe4f0;"></p>
+  </aside>
+
+  <!-- Overview Modal -->
+  <div class="modal-backdrop" id="overviewModal" onclick="if(event.target===this) toggleOverview()">
+    <div class="modal-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <h2 style="margin:0; font-size:1.35rem;">Índice de la Presentación</h2>
+          <p style="font-size:0.85rem; color:var(--text-muted);">Haz clic en cualquier diapositiva para saltar directamente</p>
+        </div>
+        <button class="btn-ghost" onclick="toggleOverview()">Cerrar (Esc)</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. PURE JS SHA-256 (works 100% offline & on file://)
+    // =========================================================
+    function sha256(ascii) {
+      function rightRotate(value, amount) {
+        return (value >>> amount) | (value << (32 - amount));
+      }
+      const maxWord = Math.pow(2, 32);
+      const resultProperty = 'length';
+      let i, j;
+      let result = '';
+      const words = [];
+      // Encode UTF-8 properly
+      const str = unescape(encodeURIComponent(ascii));
+      const asciiBitLength = str[resultProperty] * 8;
+
+      const hash = sha256.h = sha256.h || [];
+      const k = sha256.k = sha256.k || [];
+      let primeCounter = k[resultProperty];
+
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+
+      let padded = str + '\x80';
+      while ((padded[resultProperty] % 64) - 56) padded += '\x00';
+      for (i = 0; i < padded[resultProperty]; i++) {
+        j = padded.charCodeAt(i);
+        if (j >> 8) return;
+        words[i >> 2] |= j << (((3 - i) % 4) * 8);
+      }
+      words[words[resultProperty]] = (asciiBitLength / maxWord) | 0;
+      words[words[resultProperty]] = asciiBitLength;
+
+      const h = hash.slice(0, 8);
+      for (j = 0; j < words[resultProperty];) {
+        const w = words.slice(j, j += 16);
+        const oldHash = h.slice(0);
+        for (i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = h[0], e = h[4];
+          const temp1 = h[7]
+            + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+            + ((e & h[5]) ^ ((~e) & h[6]))
+            + k[i]
+            + (w[i] = (i < 16) ? w[i] : (
+              w[i - 16]
+              + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+              + w[i - 7]
+              + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+            ) | 0);
+          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+            + ((a & h[1]) ^ (a & h[2]) ^ (h[1] & h[2]));
+          h.unshift((temp1 + temp2) | 0);
+          h.pop();
+          h[4] = (h[4] + temp1) | 0;
+        }
+        for (i = 0; i < 8; i++) h[i] = (h[i] + oldHash[i]) | 0;
+      }
+
+      for (i = 0; i < 8; i++) {
+        for (j = 3; j + 1; j--) {
+          const b = (h[i] >> (j * 8)) & 255;
+          result += (b < 16 ? '0' : '') + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    // =========================================================
+    // 2. PRESENTATION NAVIGATION
+    // =========================================================
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let currentSlide = 0;
+    let scrollMode = false;
+
+    const dotsContainer = document.getElementById('slideDots');
+    const overviewGrid = document.getElementById('overviewGrid');
+
+    slides.forEach((s, idx) => {
+      // Bottom dots
+      const dot = document.createElement('button');
+      dot.className = 'dot' + (idx === 0 ? ' active' : '');
+      dot.title = `${idx + 1}. ${s.dataset.title}`;
+      dot.onclick = () => goToSlide(idx);
+      dotsContainer.appendChild(dot);
+
+      // Overview grid cards
+      const item = document.createElement('button');
+      item.className = 'overview-item' + (idx === 0 ? ' current' : '');
+      item.innerHTML = `<div class="mono" style="font-size:0.75rem; color:var(--btc); margin-bottom:4px;">DIAPOSITIVA ${String(idx + 1).padStart(2, '0')}</div>
+                        <div style="font-weight:700; font-size:0.95rem;">${s.dataset.title}</div>`;
+      item.onclick = () => {
+        goToSlide(idx);
+        toggleOverview(false);
+      };
+      overviewGrid.appendChild(item);
+    });
+
+    function updateNavUI() {
+      slides.forEach((s, idx) => {
+        s.classList.remove('active', 'prev');
+        if (idx === currentSlide) s.classList.add('active');
+        else if (idx < currentSlide) s.classList.add('prev');
+      });
+
+      const dots = dotsContainer.querySelectorAll('.dot');
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+
+      const ovItems = overviewGrid.querySelectorAll('.overview-item');
+      ovItems.forEach((o, i) => o.classList.toggle('current', i === currentSlide));
+
+      const num = String(currentSlide + 1).padStart(2, '0');
+      const total = String(slides.length).padStart(2, '0');
+      document.getElementById('slideCounter').textContent = `${num} / ${total}`;
+      document.getElementById('currentTitleDisplay').textContent = slides[currentSlide].dataset.title;
+      document.getElementById('notesText').textContent = slides[currentSlide].dataset.note;
+      document.getElementById('progressFill').style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
+
+      document.getElementById('btnPrev').disabled = currentSlide === 0;
+      document.getElementById('btnPrev').style.opacity = currentSlide === 0 ? 0.4 : 1;
+      document.getElementById('btnNext').textContent = currentSlide === slides.length - 1 ? 'Fin ✓' : 'Siguiente →';
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      currentSlide = index;
+      updateNavUI();
+      if (scrollMode) {
+        slides[index].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < slides.length - 1) goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) goToSlide(currentSlide - 1);
+    }
+
+    function toggleOverview(force) {
+      const modal = document.getElementById('overviewModal');
+      const open = typeof force === 'boolean' ? force : !modal.classList.contains('open');
+      modal.classList.toggle('open', open);
+    }
+
+    function toggleNotes() {
+      const drawer = document.getElementById('notesDrawer');
+      const btn = document.getElementById('btnNotes');
+      const open = !drawer.classList.contains('open');
+      drawer.classList.toggle('open', open);
+      btn.classList.toggle('active', open);
+    }
+
+    function toggleMode() {
+      scrollMode = !scrollMode;
+      document.body.classList.toggle('scroll-mode', scrollMode);
+      const btn = document.getElementById('btnMode');
+      btn.classList.toggle('active', scrollMode);
+      btn.textContent = scrollMode ? 'Modo Presentación' : 'Modo Lectura';
+    }
+
+    document.getElementById('btnOverview').onclick = () => toggleOverview();
+    document.getElementById('btnNotes').onclick = toggleNotes;
+    document.getElementById('btnMode').onclick = toggleMode;
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && !scrollMode)) {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'Home') {
+        goToSlide(0);
+      } else if (e.key === 'End') {
+        goToSlide(slides.length - 1);
+      } else if (e.key.toLowerCase() === 'g') {
+        toggleOverview();
+      } else if (e.key.toLowerCase() === 'n') {
+        toggleNotes();
+      } else if (e.key === 'Escape') {
+        toggleOverview(false);
+        document.getElementById('notesDrawer').classList.remove('open');
+        document.getElementById('btnNotes').classList.remove('active');
+      }
+    });
+
+    // Touch swipe navigation
+    let touchStartX = 0;
+    document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    document.addEventListener('touchend', e => {
+      if (scrollMode) return;
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 60) {
+        if (diff < 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // =========================================================
+    // 3. SLIDE 3: TX SCENARIO
+    // =========================================================
+    function setTxScenario(mode) {
+      const honest = mode === 'honest';
+      document.getElementById('txHonestGroup').style.display = honest ? 'block' : 'none';
+      document.getElementById('txDoubleGroup').style.display = honest ? 'none' : 'block';
+      document.getElementById('btnTxHonest').classList.toggle('active', honest);
+      document.getElementById('btnTxDouble').classList.toggle('active', !honest);
+      document.getElementById('txDiagramTitle').textContent = honest
+        ? 'Cadena de Firmas Digitales (Sec. 2)'
+        : 'Ataque de Doble Gasto sin Reloj Público';
+      document.getElementById('txDiagramDesc').textContent = honest
+        ? 'Cada bloque de transacción incluye la clave pública del siguiente dueño y la firma del dueño anterior.'
+        : 'Un usuario malicioso firma dos transacciones contradictorias usando la misma moneda previa.';
+    }
+
+    // =========================================================
+    // 4. SLIDE 4: LIVE SHA-256 HASHER
+    // =========================================================
+    const shaInput = document.getElementById('shaInput');
+    const shaOutput = document.getElementById('shaOutput');
+    let firstHash = '';
+
+    function updateShaLab() {
+      const h = sha256(shaInput.value);
+      if (!firstHash) firstHash = h;
+      shaOutput.textContent = h;
+      let changed = 0;
+      for (let i = 0; i < h.length; i++) {
+        if (h[i] !== firstHash[i]) changed++;
+      }
+      document.getElementById('shaDiffBadge').textContent =
+        changed === 0 ? 'Hash base' : `${changed}/64 caracteres distintos`;
+    }
+
+    function setShaPreset(txt) {
+      shaInput.value = txt;
+      updateShaLab();
+    }
+
+    shaInput.addEventListener('input', updateShaLab);
+    updateShaLab();
+
+    // =========================================================
+    // 5. SLIDE 5: PROOF OF WORK MINER & MINI CHAIN
+    // =========================================================
+    const powData = document.getElementById('powData');
+    const powDiff = document.getElementById('powDiff');
+    const powNonce = document.getElementById('powNonce');
+    const powHashEl = document.getElementById('powHash');
+    const powStatsEl = document.getElementById('powStats');
+
+    function checkPowHash() {
+      const diff = parseInt(powDiff.value, 10);
+      const target = '0'.repeat(diff);
+      const h = sha256(`${powData.value}|${powNonce.value}`);
+      powHashEl.textContent = h;
+      const ok = h.startsWith(target);
+      powHashEl.classList.toggle('valid', ok);
+      powHashEl.classList.toggle('invalid', !ok);
+    }
+
+    powData.addEventListener('input', checkPowHash);
+    powDiff.addEventListener('change', checkPowHash);
+    powNonce.addEventListener('input', checkPowHash);
+
+    function mineBlock() {
+      const diff = parseInt(powDiff.value, 10);
+      const target = '0'.repeat(diff);
+      const data = powData.value;
+      const start = performance.now();
+      let nonce = 0;
+      let h = '';
+      const maxAttempts = 250000;
+      while (nonce < maxAttempts) {
+        h = sha256(`${data}|${nonce}`);
+        if (h.startsWith(target)) break;
+        nonce++;
+      }
+      const ms = (performance.now() - start).toFixed(1);
+      powNonce.value = nonce;
+      powHashEl.textContent = h;
+      const ok = h.startsWith(target);
+      powHashEl.classList.toggle('valid', ok);
+      powHashEl.classList.toggle('invalid', !ok);
+      powStatsEl.innerHTML = `<span>Intentos: <strong style="color:#fff;">${(nonce + 1).toLocaleString('es-ES')}</strong></span>
+                              <span>Tiempo: <strong style="color:var(--green);">${ms} ms</strong></span>`;
+    }
+
+    // Mini 3-block chain demonstrating immutability
+    const origBlock1Data = 'Tx: Alicia → Bob (2 BTC)';
+    function updateMiniChain() {
+      const d1 = document.getElementById('bData1').value;
+      const h1 = sha256('00000000|' + d1 + '|412').slice(0, 12);
+      const expectedH1 = sha256('00000000|' + origBlock1Data + '|412').slice(0, 12);
+      const valid1 = d1 === origBlock1Data;
+
+      const h2 = sha256(h1 + '|Tx: Bob → Carla (1 BTC)|89').slice(0, 12);
+      const h3 = sha256(h2 + '|Tx: Carla → Diego (0.5 BTC)|154').slice(0, 12);
+
+      document.getElementById('bHash1').textContent = 'Hash: ' + (valid1 ? '00' + h1.slice(2) : h1) + '...';
+      document.getElementById('bPrev2').textContent = 'Prev: ' + (valid1 ? '00' + h1.slice(2) : h1) + '...';
+      document.getElementById('bHash2').textContent = 'Hash: ' + (valid1 ? '00' + h2.slice(2) : h2) + '...';
+      document.getElementById('bPrev3').textContent = 'Prev: ' + (valid1 ? '00' + h2.slice(2) : h2) + '...';
+      document.getElementById('bHash3').textContent = 'Hash: ' + (valid1 ? '00' + h3.slice(2) : h3) + '...';
+
+      [1, 2, 3].forEach(n => {
+        const card = document.getElementById('bCard' + n);
+        const stat = document.getElementById('bStat' + n);
+        card.classList.toggle('broken', !valid1);
+        stat.textContent = valid1 ? 'VÁLIDO' : (n === 1 ? 'ALTERADO' : 'ROTO');
+        stat.className = 'pill-status ' + (valid1 ? 'pill-ok' : 'pill-bad');
+      });
+    }
+    updateMiniChain();
+    checkPowHash();
+
+    // =========================================================
+    // 6. SLIDE 6: NETWORK STEPS
+    // =========================================================
+    const netStages = [
+      {
+        title: 'Paso 1: Transacciones difundidas por gossip',
+        desc: 'Un usuario firma una transacción y la envía a sus pares conectados, que la validan y reenvían exponencialmente por toda la malla P2P.',
+        status: 'Tx nueva → Nodo A → reenviada a B, D, E, C, F'
+      },
+      {
+        title: 'Paso 2: Cada nodo arma su bloque candidato',
+        desc: 'Los nodos recogen las transacciones pendientes de su mempool y construyen un bloque nuevo enlazado al último bloque conocido.',
+        status: 'Todos los nodos empaquetan Tx válidas en su bloque'
+      },
+      {
+        title: 'Paso 3: Competencia por la Prueba de Trabajo',
+        desc: 'Cada nodo intenta encontrar un Nonce que resuelva el acertijo SHA-256 para su bloque candidato.',
+        status: 'Nodos A..F probando billones de nonces/segundo...'
+      },
+      {
+        title: 'Paso 4: ¡Bloque encontrado y difundido!',
+        desc: 'El Nodo B halla un PoW válido e inmediatamente transmite el bloque ganador al resto de la red.',
+        status: '¡Nodo B encuentra PoW! Difunde Bloque #N a A, C, E...'
+      },
+      {
+        title: 'Paso 5: Verificación independiente',
+        desc: 'Cada nodo revisa matemáticamente el PoW, las firmas y que ninguna entrada haya sido gastada ya. Nadie confía en B: todos verifican.',
+        status: 'Nodos verifican PoW ✓ | Firmas ✓ | Sin doble gasto ✓'
+      },
+      {
+        title: 'Paso 6: Aceptación y nuevo bloque',
+        desc: 'Al incluir el hash del Bloque #N como referencia del Bloque #N+1, todos votan implícitamente que ese bloque es parte de la historia oficial.',
+        status: 'Todos minan Bloque #N+1 sobre el hash de Bloque #N'
+      }
+    ];
+    let currentNetStep = 0;
+
+    function selectNetStep(idx) {
+      currentNetStep = idx;
+      const steps = document.querySelectorAll('.net-step');
+      steps.forEach((el, i) => el.classList.toggle('active', i === idx));
+      document.getElementById('netStageTitle').textContent = netStages[idx].title;
+      document.getElementById('netStageDesc').textContent = netStages[idx].desc;
+      document.getElementById('netSvgStatus').textContent = netStages[idx].status;
+      const winner = document.getElementById('nodeWinner');
+      winner.setAttribute('fill', idx >= 3 ? 'rgba(247,147,26,0.28)' : '#131c2e');
+      winner.setAttribute('stroke', idx >= 3 ? '#10b981' : '#f7931a');
+    }
+
+    function nextNetStep() {
+      selectNetStep((currentNetStep + 1) % netStages.length);
+    }
+
+    // =========================================================
+    // 7. SLIDE 7: HALVING SIMULATOR
+    // =========================================================
+    const eras = [
+      { year: 'Era 1 (2009–2012)', reward: '50 BTC', pct: 50.0, total: '10.50M BTC' },
+      { year: 'Era 2 (2012–2016)', reward: '25 BTC', pct: 75.0, total: '15.75M BTC' },
+      { year: 'Era 3 (2016–2020)', reward: '12.5 BTC', pct: 87.5, total: '18.38M BTC' },
+      { year: 'Era 4 (2020–2024)', reward: '6.25 BTC', pct: 93.75, total: '19.69M BTC' },
+      { year: 'Era 5 (2024–2028)', reward: '3.125 BTC', pct: 96.88, total: '~20.34M BTC' },
+      { year: 'Era 6 (2028–2032)', reward: '1.5625 BTC', pct: 98.44, total: '~20.67M BTC' },
+      { year: 'Era 33 (~2140)', reward: '0 BTC (Solo fees)', pct: 100.0, total: '21.00M BTC' }
+    ];
+
+    function updateHalving(val) {
+      const e = eras[parseInt(val, 10)];
+      document.getElementById('eraLabel').textContent = e.year;
+      document.getElementById('halvReward').textContent = e.reward;
+      document.getElementById('halvSupply').textContent = e.pct.toFixed(2) + '%';
+      document.getElementById('halvBtcTotal').textContent = e.total;
+      document.getElementById('halvBar').style.width = e.pct + '%';
+    }
+    updateHalving(4);
+
+    // =========================================================
+    // 8. SLIDE 8: MERKLE TREE & SPV
+    // =========================================================
+    function selectMerkleTx(idx) {
+      const allIds = ['mTx0', 'mTx1', 'mTx2', 'mTx3', 'mHAB', 'mHCD'];
+      allIds.forEach(id => {
+        document.getElementById(id).classList.remove('target', 'proof', 'computed', 'pruned');
+      });
+
+      const txNames = ['Tx A', 'Tx B', 'Tx C', 'Tx D'];
+      document.getElementById('mTx' + idx).classList.add('target');
+
+      let siblingTx, siblingBranch, computedBranch;
+      if (idx === 0) { siblingTx = 'mTx1'; siblingBranch = 'mHCD'; computedBranch = 'mHAB'; }
+      else if (idx === 1) { siblingTx = 'mTx0'; siblingBranch = 'mHCD'; computedBranch = 'mHAB'; }
+      else if (idx === 2) { siblingTx = 'mTx3'; siblingBranch = 'mHAB'; computedBranch = 'mHCD'; }
+      else { siblingTx = 'mTx2'; siblingBranch = 'mHAB'; computedBranch = 'mHCD'; }
+
+      document.getElementById(siblingTx).classList.add('proof');
+      document.getElementById(siblingBranch).classList.add('proof');
+      document.getElementById(computedBranch).classList.add('computed');
+
+      // Other two leaves are unneeded by SPV
+      [0, 1, 2, 3].forEach(i => {
+        const id = 'mTx' + i;
+        if (id !== 'mTx' + idx && id !== siblingTx) {
+          document.getElementById(id).classList.add('pruned');
+        }
+      });
+
+      const sibLabel = idx % 2 === 0 ? txNames[idx + 1] : txNames[idx - 1];
+      const branchLabel = idx < 2 ? 'Hash CD' : 'Hash AB';
+      document.getElementById('merkleExplain').innerHTML =
+        `<strong style="color:var(--btc);">Verificando ${txNames[idx]}:</strong> La cartera SPV solo descarga <span style="color:var(--cyan);">Hash(${sibLabel})</span> y <span style="color:var(--cyan);">${branchLabel}</span> (en azul). Con ellos recalcula la <span style="color:var(--green);">Raíz de Merkle</span> y comprueba que coincide con la cabecera del bloque. Las otras 2 transacciones ni se descargan.`;
+    }
+    selectMerkleTx(2);
+
+    // =========================================================
+    // 9. SLIDE 10: SATOSHI SECTION 11 CALCULATOR
+    // =========================================================
+    function attackerSuccessProbability(q, z) {
+      const p = 1.0 - q;
+      const lambda = z * (q / p);
+      let sum = 1.0;
+      for (let k = 0; k <= z; k++) {
+        let poisson = Math.exp(-lambda);
+        for (let i = 1; i <= k; i++) poisson *= lambda / i;
+        sum -= poisson * (1 - Math.pow(q / p, z - k));
+      }
+      return Math.max(0, Math.min(1, sum));
+    }
+
+    function updateSec11() {
+      const qPct = parseInt(document.getElementById('qSlider').value, 10);
+      const z = parseInt(document.getElementById('zSlider').value, 10);
+      const q = qPct / 100;
+      document.getElementById('qVal').textContent = `${qPct}%`;
+      document.getElementById('zVal').textContent = z;
+
+      const prob = attackerSuccessProbability(q, z);
+      const pct = prob * 100;
+      const el = document.getElementById('sec11Prob');
+      el.textContent = pct < 0.0001 ? pct.toExponential(2) + '%' : pct.toFixed(4) + '%';
+
+      let color = 'var(--green)';
+      let verdict = 'Riesgo despreciable (< 0.1%). Seguro para pagos importantes.';
+      if (pct >= 10) {
+        color = 'var(--red)';
+        verdict = 'Riesgo muy alto. Espera más confirmaciones.';
+      } else if (pct >= 0.1) {
+        color = 'var(--btc)';
+        verdict = 'Riesgo moderado. Aceptable solo para pagos pequeños.';
+      }
+      el.style.color = color;
+      document.getElementById('sec11Verdict').textContent = verdict;
+
+      // Mini comparison table for z = 1, 3, 6, 10
+      const tableEl = document.getElementById('sec11MiniTable');
+      tableEl.innerHTML = [1, 3, 6, 10].map(conf => {
+        const pConf = attackerSuccessProbability(q, conf) * 100;
+        const txt = pConf < 0.01 ? pConf.toFixed(4) + '%' : pConf.toFixed(2) + '%';
+        return `<div class="card-sm" style="padding:8px;">
+                  <div style="color:var(--text-muted);">z = ${conf}</div>
+                  <div class="mono" style="color:#fff; font-weight:700;">${txt}</div>
+                </div>`;
+      }).join('');
+    }
+    updateSec11();
+
+    // =========================================================
+    // 10. SLIDE 11: INTERACTIVE QUIZ
+    // =========================================================
+    const quizData = [
+      {
+        q: '¿Qué problema fundamental impide usar solo firmas digitales para dinero electrónico sin un banco?',
+        opts: ['El cálculo de las firmas es demasiado lento', 'Un usuario puede gastar la misma moneda dos veces (doble gasto)', 'Las claves públicas caducan cada hora', 'Las firmas ocupan demasiada memoria RAM'],
+        ans: 1,
+        why: 'Correcto: las firmas prueban quién firmó, pero no qué transacción ocurrió primero (Sección 2).'
+      },
+      {
+        q: '¿Cómo resuelve la red Bitcoin un empate temporal si dos mineros encuentran un bloque válido a la vez?',
+        opts: ['Un servidor central elige el ganador', 'Se sortea por clave pública', 'Los nodos adoptan la cadena con mayor Prueba de Trabajo acumulada (la más larga)', 'Se fusionan los dos bloques en uno'],
+        ans: 2,
+        why: 'Exacto: la mayoría se expresa mediante la cadena más larga en trabajo acumulado (Secciones 4 y 5).'
+      },
+      {
+        q: '¿Qué permite a una cartera ligera móvil (SPV) verificar una transacción sin bajar toda la blockchain?',
+        opts: ['Confiar en la palabra de un banco', 'Descargar solo las cabeceras de bloque y la rama del Árbol de Merkle', 'Minar un bloque propio por cada compra', 'Leer el archivo PDF del whitepaper'],
+        ans: 1,
+        why: 'Así es: con la cabecera de 80 bytes y unos pocos hashes de la rama Merkle basta (Sección 8).'
+      },
+      {
+        q: 'Cuando todos los 21 millones de bitcoins hayan sido emitidos, ¿qué incentivará a los mineros a asegurar la red?',
+        opts: ['Nuevas emisiones de inflación extra', 'Subvenciones gubernamentales', 'Únicamente las comisiones de transacción', 'La venta de claves privadas'],
+        ans: 2,
+        why: 'Correcto: el incentivo pasa completamente a las comisiones de transacción, libre de inflación (Sección 6).'
+      }
+    ];
+
+    let qIdx = 0;
+    let qAnswered = false;
+    let qHits = 0;
+
+    function renderQuiz() {
+      const item = quizData[qIdx];
+      qAnswered = false;
+      document.getElementById('quizScore').textContent = `Pregunta ${qIdx + 1} / ${quizData.length}`;
+      document.getElementById('quizQ').textContent = item.q;
+      document.getElementById('quizFeedback').textContent = '';
+      document.getElementById('btnNextQuiz').style.display = 'none';
+
+      const optsEl = document.getElementById('quizOpts');
+      optsEl.innerHTML = '';
+      item.opts.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.textContent = opt;
+        btn.onclick = () => answerQuiz(i, btn);
+        optsEl.appendChild(btn);
+      });
+    }
+
+    function answerQuiz(choice, btn) {
+      if (qAnswered) return;
+      qAnswered = true;
+      const item = quizData[qIdx];
+      const allBtns = document.querySelectorAll('.quiz-opt');
+      if (choice === item.ans) {
+        btn.classList.add('correct');
+        qHits++;
+        document.getElementById('quizFeedback').innerHTML = `<span style="color:var(--green);">✓ ${item.why}</span>`;
+      } else {
+        btn.classList.add('wrong');
+        allBtns[item.ans].classList.add('correct');
+        document.getElementById('quizFeedback').innerHTML = `<span style="color:#fda4af;">✗ No exactamente.</span> ${item.why}`;
+      }
+      const nextBtn = document.getElementById('btnNextQuiz');
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = qIdx < quizData.length - 1 ? 'Siguiente pregunta →' : `Ver resultado (${qHits}/${quizData.length}) ↺`;
+    }
+
+    function nextQuiz() {
+      if (qIdx < quizData.length - 1) {
+        qIdx++;
+        renderQuiz();
+      } else {
+        qIdx = 0;
+        qHits = 0;
+        renderQuiz();
+      }
+    }
+
+    renderQuiz();
+    updateNavUI();
+  </script>
 </body>
 </html>
